@@ -1,7 +1,10 @@
 scripts:
   set-release-info:
     body: |
-      sed -i 's/cors_enabled: true/cors_enabled: false/' ./api/config/settings.yml
+      # off in the settings of the API and in its local settings, where the
+      # CI template of the API switches it on (api/cider-ci/templates/settings.yml)
+      sed -i 's/cors_enabled: true/cors_enabled: false/' ./api/config/settings.yml ./api/config/settings.local.yml
+      ! grep -q 'cors_enabled: true' ./api/config/settings.yml ./api/config/settings.local.yml
   before-run: 
     start_when: 
       sri: 
